@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"1 (T08: reset=0, enable=1, input_a=1, input_b=1)",1,PASS,simulation_results.csv: T08 observed_output=1; matches expected_output=1
+T02,Missing or empty input,Reject row because input_a is missing; do not calculate output,REJECTED: missing input_a,PASS,validation_evidence.txt: missing-input check reports REJECTED
+T03,Constraint violation,"Reject row because input_a=2 is outside binary domain {0,1}",REJECTED: input_a=2 is not binary,PASS,validation_evidence.txt: constraint check reports REJECTED
